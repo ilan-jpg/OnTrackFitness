@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Track Fitness - Trainers</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --bg:#000; --text:#fff; --accent:#d4af37; --muted:#cfcfcf;
+}
+* {margin:0; padding:0; box-sizing:border-box; font-family:Poppins,sans-serif;}
+body {background:var(--bg); color:var(--text); scroll-behavior:smooth; padding-top:72px;}
+a {text-decoration:none; color:inherit;}
+
+/* NAVBAR */
+header {
+  position:fixed; top:0; left:0; right:0; height:72px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.55); backdrop-filter:blur(10px); z-index:1000;
+}
+.nav-inner {
+  max-width:1100px; width:100%; padding:0 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.brand {display:flex; align-items:center; gap:12px;}
+.brand img {width:48px; height:48px; border-radius:10px; object-fit:cover; border:2px solid rgba(255,255,255,0.06);}
+nav {display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+nav a {
+  color:var(--text); padding:5px 10px; border-radius:8px;
+  font-weight:600; font-size:0.9rem; transition:all 0.3s ease;
+}
+nav a:hover {color:var(--accent);}
+
+/* TRAINER GRID */
+.trainers-grid {
+  display:grid; 
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px; 
+  padding:50px 20px 80px 20px; 
+  max-width:1100px; 
+  margin:0 auto;
+}
+.trainer-card {
+  position:relative; 
+  overflow:hidden; 
+  border-radius:12px;
+  background:rgba(255,255,255,0.05); 
+  backdrop-filter:blur(8px);
+  padding:15px; 
+  text-align:center; 
+  cursor:pointer;
+  opacity:0;
+  transition:transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+}
+.trainer-card.visible {opacity:1;}
+.trainer-card img {width:100%; height:auto; border-radius:10px; margin-bottom:12px;}
+.trainer-card h3 {color:var(--accent); margin-bottom:8px;}
+.trainer-card p {
+  color:var(--muted); 
+  font-size:0.95rem;
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  gap:6px;
+}
+.trainer-flag {width:24px; height:16px; display:inline-block; vertical-align:middle;}
+
+/* Hover effect */
+.trainer-card:hover {
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 12px 40px rgba(212,175,55,0.6);
+}
+
+/* CONTACT OVERLAY */
+.contact-overlay {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,0.85); /* changed to white 85% */
+  opacity:0; pointer-events:none; transition:opacity 0.5s ease; z-index:2000;
+}
+.contact-overlay.active {opacity:1; pointer-events:all;}
+.contact-wrap {display:flex; flex-direction:column; gap:40px; align-items:center; justify-content:center; padding:28px; border-radius:18px; max-height:90vh; overflow-y:auto;}
+.contact-panel {text-align:center;}
+.contact-panel h2 {color:var(--accent); margin-bottom:10px;}
+.contact-buttons {display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+.contact-btn {
+  width:78px; height:78px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:#000; color:var(--accent); border:3px solid var(--accent); font-size:26px; text-decoration:none;
+  box-shadow:0 12px 40px rgba(0,0,0,0.6); transform:translateX(300px) scale(0.8); opacity:0;
+  transition:all 0.3s ease;
+}
+.contact-btn:hover {background:var(--accent); color:#000; transform:scale(1.05);}
+@keyframes flyIn {0%{transform:translateX(300px) scale(.7);opacity:0}50%{transform:translateX(80px) scale(1.1);opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
+@keyframes flyOut {0%{transform:translateX(0) scale(1);opacity:1}50%{transform:translateX(80px) scale(1.1);opacity:1}100%{transform:translateX(300px) scale(.7);opacity:0}}
+
+/* RESPONSIVE */
+@media(max-width:992px){.trainers-grid {grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.trainers-grid {grid-template-columns:1fr;} .trainer-card p {font-size:0.9rem;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand"><img src="on.png" alt="On Track Fitness"></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#classes">Classes</a>
+      <a href="trainers.html">Trainers</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#" id="contact-open">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="trainers-grid">
+
+  <!-- Trainer cards with inline SVG flags -->
+  <!-- Zahir - India -->
+  <div class="trainer-card" data-observe>
+    <img src="zahir.jpeg" alt="Zahir">
+    <h3>Zahir</h3>
+    <p>India Trainer
+      <span class="trainer-flag">
+        <svg width="24" height="16" viewBox="0 0 24 16">
+          <rect width="24" height="16" fill="#FF9933"/>
+          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+          <rect y="10.66" width="24" height="5.34" fill="#138808"/>
+          <circle cx="12" cy="8" r="1.5" fill="#000080"/>
+          <g stroke="#000080" stroke-width="0.15">
+            ${[...Array(24)].map((_,i)=>`<line x1="12" y1="8" x2="${12 + 1.5*Math.cos((i/24)*2*Math.PI)}" y2="${8 + 1.5*Math.sin((i/24)*2*Math.PI)}"/>`).join('')}
+          </g>
+        </svg>
+      </span>
+    </p>
+  </div>
+
+  <!-- Ahmmed - Egypt -->
+  <div class="trainer-card" data-observe>
+    <img src="ahmmed.jpg" alt="Ahmmed">
+    <h3>Ahmmed</h3>
+    <p>Egypt Trainer
+      <span class="trainer-flag">
+        <svg width="24" height="16" viewBox="0 0 24 16">
+          <rect width="24" height="5.33" fill="#CE1126"/>
+          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+          <rect y="10.66" width="24" height="5.34" fill="#000000"/>
+        </svg>
+      </span>
+    </p>
+  </div>
+
+  <!-- Chona - Philippines -->
+  <div class="trainer-card" data-observe>
+    <img src="chona.jpg" alt="Chona">
+    <h3>Chona</h3>
+    <p>Philippines Trainer
+      <span class="trainer-flag">
+        <svg width="24" height="16" viewBox="0 0 24 16">
+          <rect width="24" height="8" fill="#0038A8"/>
+          <rect y="8" width="24" height="8" fill="#CE1126"/>
+          <polygon points="0,0 0,16 8,8" fill="#FFFFFF"/>
+          <circle cx="2.7" cy="8" r="1.2" fill="#FFFF00"/>
+          <polygon points="0.7,1.5 0.9,2.3 0.4,2 1.1,2 0.5,2.3" fill="#FFFF00"/>
+          <polygon points="0.7,13.5 0.9,14.3 0.4,14 1.1,14 0.5,14.3" fill="#FFFF00"/>
+          <polygon points="6,8 6.2,8.6 5.8,8.4 6.2,8.4 5.8,8.6" fill="#FFFF00"/>
+        </svg>
+      </span>
+    </p>
+  </div>
+
+  <!-- Ameer - India -->
+  <div class="trainer-card" data-observe>
+    <img src="ameer.jpg" alt="Ameer">
+    <h3>Ameer</h3>
+    <p>India Martial Artist
+      <span class="trainer-flag">
+        <svg width="24" height="16" viewBox="0 0 24 16">
+          <rect width="24" height="16" fill="#FF9933"/>
+          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+          <rect y="10.66" width="24" height="5.34" fill="#138808"/>
+          <circle cx="12" cy="8" r="1.5" fill="#000080"/>
+          <g stroke="#000080" stroke-width="0.15">
+            ${[...Array(24)].map((_,i)=>`<line x1="12" y1="8" x2="${12 + 1.5*Math.cos((i/24)*2*Math.PI)}" y2="${8 + 1.5*Math.sin((i/24)*2*Math.PI)}"/>`).join('')}
+          </g>
+        </svg>
+      </span>
+    </p>
+  </div>
+
+  <!-- Rahul - India -->
+  <div class="trainer-card" data-observe>
+    <img src="rahul.jpeg" alt="Rahul">
+    <h3>Rahul</h3>
+    <p>India Trainer
+      <span class="trainer-flag">
+        <svg width="24" height="16" viewBox="0 0 24 16">
+          <rect width="24" height="16" fill="#FF9933"/>
+          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+          <rect y="10.66" width="24" height="5.34" fill="#138808"/>
+          <circle cx="12" cy="8" r="1.5" fill="#000080"/>
+          <g stroke="#000080" stroke-width="0.15">
+            ${[...Array(24)].map((_,i)=>`<line x1="12" y1="8" x2="${12 + 1.5*Math.cos((i/24)*2*Math.PI)}" y2="${8 + 1.5*Math.sin((i/24)*2*Math.PI)}"/>`).join('')}
+          </g>
+        </svg>
+      </span>
+    </p>
+  </div>
+
+  <!-- Nasar - India -->
+  <div class="trainer-card" data-observe>
+    <img src="nasar.jpeg" alt="Nasar">
+    <h3>Nasar</h3>
+    <p>India Trainer
+      <span class="trainer-flag">
+        <svg width="24" height="16" viewBox="0 0 24 16">
+          <rect width="24" height="16" fill="#FF9933"/>
+          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
+          <rect y="10.66" width="24" height="5.34" fill="#138808"/>
+          <circle cx="12" cy="8" r="1.5" fill="#000080"/>
+          <g stroke="#000080" stroke-width="0.15">
+            ${[...Array(24)].map((_,i)=>`<line x1="12" y1="8" x2="${12 + 1.5*Math.cos((i/24)*2*Math.PI)}" y2="${8 + 1.5*Math.sin((i/24)*2*Math.PI)}"/>`).join('')}
+          </g>
+        </svg>
+      </span>
+    </p>
+  </div>
+
+  <!-- Queenie - Philippines -->
+  <div class="trainer-card" data-observe>
+    <img src="queenie.jpg" alt="Queenie">
+    <h3>Queenie</h3>
+    <p>Philippines Receptionist
+      <span class="trainer-flag">
+        <svg width="24" height="16" viewBox="0 0 24 16">
+          <rect width="24" height="8" fill="#0038A8"/>
+          <rect y="8" width="24" height="8" fill="#CE1126"/>
+          <polygon points="0,0 0,16 8,8" fill="#FFFFFF"/>
+          <circle cx="2.7" cy="8" r="1.2" fill="#FFFF00"/>
+          <polygon points="0.7,1.5 0.9,2.3 0.4,2 1.1,2 0.5,2.3" fill="#FFFF00"/>
+          <polygon points="0.7,13.5 0.9,14.3 0.4,14 1.1,14 0.5,14.3" fill="#FFFF00"/>
+          <polygon points="6,8 6.2,8.6 5.8,8.4 6.2,8.4 5.8,8.6" fill="#FFFF00"/>
+        </svg>
+      </span>
+    </p>
+  </div>
+
+</section>
+
+<footer>© 2025 On Track Fitness. All rights reserved.</footer>
+
+<!-- CONTACT OVERLAY -->
+<div class="contact-overlay" id="contactOverlay">
+  <div class="contact-wrap">
+
+    <div class="contact-panel">
+      <h2>New On Track Fitness</h2>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://wa.me/971582658955" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="contact-btn" href="tel:+971582658955"><i class="fas fa-phone"></i></a>
+        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-panel">
+      <h2>On Track Fitness</h2>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://wa.me/971542842592" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="contact-btn" href="tel:+971542842592"><i class="fas fa-phone"></i></a>
+        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-panel">
+      <h2>Al Barsha Gym</h2>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://wa.me/971542876252" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="contact-btn" href="tel:+971542876252"><i class="fas fa-phone"></i></a>
+        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Fade-in for trainers
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('[data-observe]').forEach(el=>io.observe(el));
+
+// Contact overlay animation
+const contactOpen = document.getElementById('contact-open');
+const overlay = document.getElementById('contactOverlay');
+const buttons = overlay.querySelectorAll('.contact-btn');
+
+contactOpen.addEventListener('click', e=>{
+  e.preventDefault();
+  overlay.classList.add('active');
+  buttons.forEach((b,i)=>{
+    b.style.animation='none';
+    setTimeout(()=>b.style.animation=`flyIn 0.75s cubic-bezier(.2,.9,.3,1) ${i*70}ms forwards`,50);
+  });
+});
+overlay.addEventListener('click', e=>{
+  if(e.target===overlay){
+    buttons.forEach((b,i)=>b.style.animation=`flyOut 0.5s ease ${i*50}ms forwards`);
+    setTimeout(()=>overlay.classList.remove('active'),500);
+  }
+});
+</script>
+
+</body>
+</html>

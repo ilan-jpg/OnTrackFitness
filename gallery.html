@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Track Fitness | Gallery</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --bg:#000; --text:#fff; --accent:#d4af37; --muted:#cfcfcf;
+}
+*{margin:0; padding:0; box-sizing:border-box; font-family:Poppins,sans-serif;}
+body{background:var(--bg); color:var(--text); scroll-behavior:smooth; padding-top:72px;}
+a{text-decoration:none; color:inherit;}
+
+/* NAVBAR */
+header{
+  position:fixed; top:0; left:0; right:0; height:72px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.55); backdrop-filter:blur(10px); z-index:1000;
+}
+.nav-inner{
+  max-width:1100px; width:100%; padding:0 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.brand img{width:48px; height:48px; border-radius:10px; object-fit:cover; border:2px solid rgba(255,255,255,0.06);}
+nav{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+nav a{
+  color:var(--text); padding:5px 10px; border-radius:8px;
+  font-weight:600; font-size:0.9rem; transition:all 0.3s ease;
+}
+nav a:hover{color:var(--accent);}
+
+/* GALLERY CONTAINER */
+.container{padding:130px 20px 60px; max-width:1100px; margin:0 auto;}
+.container h1{text-align:center;color:var(--accent); font-size:2.5rem; margin-bottom:30px;}
+
+/* SLIDESHOW BOX */
+.slideshow-box{
+  width:100%; max-width:500px; height:500px;
+  margin:0 auto; position:relative;
+  border-radius:15px; overflow:hidden; background:#222;
+  display:flex; align-items:center; justify-content:center;
+}
+.slideshow-box img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+
+/* CONTACT OVERLAY */
+.contact-overlay{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,0.85); opacity:0; pointer-events:none;
+  transition:opacity 0.5s ease; z-index:2000;
+}
+.contact-overlay.active{opacity:1; pointer-events:all;}
+.contact-wrap{
+  display:flex; flex-direction:column; gap:40px; align-items:center; justify-content:center;
+  padding:28px; border-radius:18px; max-height:90vh; overflow-y:auto;
+}
+.contact-panel{text-align:center;}
+.contact-panel h2{color:var(--accent); margin-bottom:10px;}
+.contact-buttons{
+  display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+}
+.contact-btn{
+  width:78px; height:78px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:#000; color:var(--accent); border:3px solid var(--accent);
+  font-size:26px; text-decoration:none; box-shadow:0 12px 40px rgba(0,0,0,0.6);
+  transform:translateX(300px) scale(0.8); opacity:0; transition:all 0.3s ease;
+}
+.contact-btn:hover{background:var(--accent); color:#000; transform:scale(1.05);}
+@keyframes flyIn{0%{transform:translateX(300px) scale(.7);opacity:0}50%{transform:translateX(80px) scale(1.1);opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
+@keyframes flyOut{0%{transform:translateX(0) scale(1);opacity:1}50%{transform:translateX(80px) scale(1.1);opacity:1}100%{transform:translateX(300px) scale(.7);opacity:0}}
+
+/* FOOTER */
+footer{
+  text-align:center; color:var(--muted); margin:40px 0 20px; font-size:0.95rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){.slideshow-box{height:400px;}}
+@media(max-width:600px){.slideshow-box{height:300px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand"><img src="on.png" alt="On Track Fitness"></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#classes">Classes</a>
+      <a href="trainers.html">Trainers</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#" id="contact-open">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <h1>Gallery</h1>
+  <div class="slideshow-box">
+    <img src="alb1.jpeg" id="slideshowImg">
+  </div>
+</div>
+
+<footer>© 2025 On Track Fitness. All rights reserved.</footer>
+
+<!-- CONTACT OVERLAY -->
+<div class="contact-overlay" id="contactOverlay">
+  <div class="contact-wrap">
+
+    <div class="contact-panel">
+      <h2>New On Track Fitness</h2>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://wa.me/971582658955" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="contact-btn" href="tel:+971582658955"><i class="fas fa-phone"></i></a>
+        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-panel">
+      <h2>On Track Fitness</h2>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://wa.me/971542842592" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="contact-btn" href="tel:+971542842592"><i class="fas fa-phone"></i></a>
+        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-panel">
+      <h2>Al Barsha Gym</h2>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://wa.me/971542876252" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="contact-btn" href="tel:+971542876252"><i class="fas fa-phone"></i></a>
+        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Slideshow
+const galleryImages = ["alb1.jpeg","alb2.jpeg","alb3.jpeg","alb4.jpeg"];
+let current = 0;
+const slideshowImg = document.getElementById("slideshowImg");
+
+function showImage(index){ slideshowImg.src = galleryImages[index]; }
+
+setInterval(()=>{
+  current = (current+1)%galleryImages.length;
+  showImage(current);
+},3000);
+
+// Contact overlay animation
+const contactOpen = document.getElementById('contact-open');
+const overlay = document.getElementById('contactOverlay');
+const buttons = overlay.querySelectorAll('.contact-btn');
+
+contactOpen.addEventListener('click', e=>{
+  e.preventDefault();
+  overlay.classList.add('active');
+  buttons.forEach((b,i)=>{
+    b.style.animation='none';
+    setTimeout(()=>b.style.animation=`flyIn 0.75s cubic-bezier(.2,.9,.3,1) ${i*70}ms forwards`,50);
+  });
+});
+overlay.addEventListener('click', e=>{
+  if(e.target===overlay){
+    buttons.forEach((b,i)=>b.style.animation=`flyOut 0.5s ease ${i*50}ms forwards`);
+    setTimeout(()=>overlay.classList.remove('active'),500);
+  }
+});
+</script>
+
+</body>
+</html>
