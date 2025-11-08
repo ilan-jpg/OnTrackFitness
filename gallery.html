@@ -21,10 +21,10 @@ header{
 }
 .nav-inner{
   max-width:1100px; width:100%; padding:0 20px;
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
 }
 .brand img{width:48px; height:48px; border-radius:10px; object-fit:cover; border:2px solid rgba(255,255,255,0.06);}
-nav{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+nav{display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
 nav a{
   color:var(--text); padding:5px 10px; border-radius:8px;
   font-weight:600; font-size:0.9rem; transition:all 0.3s ease;
@@ -54,8 +54,8 @@ nav a:hover{color:var(--accent);}
 }
 .contact-overlay.active{opacity:1; pointer-events:all;}
 .contact-wrap{
-  display:flex; flex-direction:column; gap:40px; align-items:center; justify-content:center;
-  padding:28px; border-radius:18px; max-height:90vh; overflow-y:auto;
+  display:flex; flex-direction:column; gap:30px; align-items:center; justify-content:center;
+  padding:20px; border-radius:18px; max-height:80vh; overflow-y:auto;
 }
 .contact-panel{text-align:center;}
 .contact-panel h2{color:var(--accent); margin-bottom:10px;}
@@ -150,13 +150,8 @@ footer{
 const galleryImages = ["alb1.jpeg","alb2.jpeg","alb3.jpeg","alb4.jpeg"];
 let current = 0;
 const slideshowImg = document.getElementById("slideshowImg");
-
 function showImage(index){ slideshowImg.src = galleryImages[index]; }
-
-setInterval(()=>{
-  current = (current+1)%galleryImages.length;
-  showImage(current);
-},3000);
+setInterval(()=>{ current = (current+1)%galleryImages.length; showImage(current); },3000);
 
 // Contact overlay animation
 const contactOpen = document.getElementById('contact-open');
