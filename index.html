@@ -6,309 +6,156 @@
 <title>On Track Fitness</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
-:root {
-  --bg:#000;
-  --text:#fff;
-  --accent:#d4af37;
-  --muted:#cfcfcf;
-}
-* {
-  margin:0; padding:0; box-sizing:border-box;
-  font-family:Poppins,sans-serif;
-}
-html, body {
-  width:100%; overflow-x:hidden;
-}
-body {
-  background:var(--bg);
-  color:var(--text);
-  scroll-behavior:smooth;
-  padding-top:72px;
-}
+:root { --bg:#000; --text:#fff; --accent:#d4af37; --muted:#cfcfcf; }
+* { margin:0; padding:0; box-sizing:border-box; font-family:Poppins,sans-serif; }
+html, body { width:100%; overflow-x:hidden; }
+body { background:var(--bg); color:var(--text); scroll-behavior:smooth; padding-top:72px; }
 a { text-decoration:none; color:inherit; }
 
 /* NAVBAR */
-header {
-  position:fixed; top:0; left:0; right:0;
-  height:72px; display:flex; align-items:center; justify-content:center;
-  background:rgba(0,0,0,0.55); backdrop-filter:blur(10px);
-  z-index:1000; transition:all 0.3s ease;
-}
-.nav-inner {
-  max-width:1100px; width:100%; padding:0 20px;
-  display:flex; align-items:center; justify-content:space-between;
-  gap:6px; /* updated spacing */
-}
-.brand {
-  display:flex; align-items:center; gap:12px;
-}
-.brand img {
-  width:48px; height:48px; border-radius:10px;
-  object-fit:cover; border:2px solid rgba(255,255,255,0.06);
-}
-nav {
-  display:flex; gap:6px; align-items:center; justify-content:flex-end; /* updated spacing */
-  flex-wrap:wrap;
-}
-nav a {
-  color:var(--text);
-  padding:5px 10px;
-  border-radius:8px;
-  font-weight:600;
-  font-size:0.9rem;
-  transition:all 0.3s ease;
-}
+header { position:fixed; top:0; left:0; right:0; height:72px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.55); backdrop-filter:blur(10px); z-index:1000; transition:all 0.3s ease; }
+.nav-inner { max-width:1100px; width:100%; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand img { width:48px; height:48px; border-radius:10px; object-fit:cover; border:2px solid rgba(255,255,255,0.06); }
+nav { display:flex; gap:6px; align-items:center; justify-content:flex-end; flex-wrap:wrap; }
+nav a { color:var(--text); padding:5px 10px; border-radius:8px; font-weight:600; font-size:0.9rem; transition:all 0.3s ease; }
 nav a:hover { color:var(--accent); }
 
 /* Responsive Navbar */
-@media(max-width:1024px) {
-  .brand img { width:44px; height:44px; }
-  nav a { font-size:0.85rem; padding:4px 8px; }
-}
-@media(max-width:768px) {
-  header { height:auto; padding:10px 0; }
-  .brand img { width:40px; height:40px; }
-  nav a { font-size:0.8rem; padding:3px 6px; }
-}
-@media(max-width:480px) {
-  nav a { font-size:0.75rem; padding:2px 5px; }
-}
+@media(max-width:1024px) { .brand img { width:44px; height:44px; } nav a { font-size:0.85rem; padding:4px 8px; } }
+@media(max-width:768px) { header { height:auto; padding:10px 0; } .brand img { width:40px; height:40px; } nav a { font-size:0.8rem; padding:3px 6px; } }
+@media(max-width:480px) { nav a { font-size:0.75rem; padding:2px 5px; } }
 
 /* HERO */
-.hero {
-  height:90vh; min-height:520px; position:relative;
-  display:flex; align-items:center; justify-content:center;
-  text-align:center; overflow:hidden;
-}
-.hero-bg-wrapper {
-  position:absolute; inset:0;
-  overflow:hidden;
-}
-.hero-bg-zoom {
-  width:100%; height:100%;
-  background-image:url('op.jpg');
-  background-size:cover;
-  background-position:center;
-  filter:grayscale(100%);
-  animation:zoomCinematic 15s ease-in-out infinite;
-  transform-origin:center;
-  will-change:transform;
-  z-index:0;
-}
-@keyframes zoomCinematic {
-  0%{transform:scale(1)}
-  50%{transform:scale(1.08)}
-  100%{transform:scale(1)}
-}
-.hero::after {
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.6));
-}
-.hero-content {
-  position:relative; z-index:2; padding:20px; max-width:900px;
-}
-.hero-content h1 {
-  font-size:42px; line-height:1.2; margin:0;
-  color:var(--text); text-shadow:0 6px 30px rgba(0,0,0,0.6);
-}
-.hero-content p.lead {
-  margin-top:14px; color:var(--muted); font-size:1.05rem;
-}
+.hero { height:90vh; min-height:520px; position:relative; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; }
+.hero-bg-wrapper { position:absolute; inset:0; overflow:hidden; }
+.hero-bg-zoom { width:100%; height:100%; background-image:url('op.jpg'); background-size:cover; background-position:center; filter:grayscale(100%); animation:zoomCinematic 15s ease-in-out infinite; transform-origin:center; will-change:transform; z-index:0; }
+@keyframes zoomCinematic { 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.6)); }
+.hero-content { position:relative; z-index:2; padding:20px; max-width:900px; }
+.hero-content h1 { font-size:42px; line-height:1.2; margin:0; color:var(--text); text-shadow:0 6px 30px rgba(0,0,0,0.6); }
+.hero-content p.lead { margin-top:14px; color:var(--muted); font-size:1.05rem; }
 
 /* Fade-in elements */
-[data-observe] {
-  opacity:0; transform:translateY(20px);
-  transition:opacity 0.6s ease, transform 0.6s ease;
-}
-[data-observe].visible {
-  opacity:1; transform:translateY(0);
-}
+[data-observe] { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
+[data-observe].visible { opacity:1; transform:translateY(0); }
 
 /* ABOUT */
-#about {
-  padding:80px 20px; background:transparent;
-  max-width:1100px; margin:0 auto;
-}
-#about h2 {
-  font-size:28px; color:var(--accent); margin-bottom:12px;
-}
-#about .about-box {
-  background:rgba(255,255,255,0.02);
-  padding:20px; border-radius:12px;
-  border:1px solid rgba(255,255,255,0.03);
-  opacity:0; transform:translateY(30px);
-  transition:opacity 1s ease, transform 1s ease;
-}
-#about .about-box.visible {
-  opacity:1; transform:translateY(0);
-}
+#about { padding:80px 20px; background:transparent; max-width:1100px; margin:0 auto; }
+#about h2 { font-size:28px; color:var(--accent); margin-bottom:12px; }
+#about .about-box { background:rgba(255,255,255,0.02); padding:20px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); opacity:0; transform:translateY(30px); transition:opacity 1s ease, transform 1s ease; }
+#about .about-box.visible { opacity:1; transform:translateY(0); }
 #about p { color:var(--muted); line-height:1.7; }
 
 /* CLASSES */
-#classes {
-  padding:80px 20px; max-width:1100px; margin:0 auto;
-}
-#classes h2 {
-  font-size:28px; color:var(--accent); margin-bottom:10px;
-}
-#classes p.intro {
-  color:var(--muted); max-width:920px; margin-bottom:28px;
-}
-.classes-grid {
-  display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-}
-.class-card {
-  padding:18px; border-radius:12px;
-  background:rgba(255,255,255,0.05);
-  backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,0.03);
-  transform:translateY(20px); opacity:0;
-  transition:all 0.5s ease;
-}
+#classes { padding:80px 20px; max-width:1100px; margin:0 auto; }
+#classes h2 { font-size:28px; color:var(--accent); margin-bottom:10px; }
+#classes p.intro { color:var(--muted); max-width:920px; margin-bottom:28px; }
+.classes-grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.class-card { padding:18px; border-radius:12px; background:rgba(255,255,255,0.05); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.03); transform:translateY(20px); opacity:0; transition:all 0.5s ease; }
 .class-card.visible { opacity:1; transform:translateY(0); }
 .class-card h3 { color:var(--accent); margin-bottom:8px; }
 .class-card p { color:var(--muted); }
 
 /* CONTACT OVERLAY */
-.contact-overlay {
-  position:fixed; inset:0; display:flex; align-items:center;
-  justify-content:center; z-index:2000;
-  background:transparent; pointer-events:none; opacity:0;
-  transition:opacity .5s ease;
-}
-.contact-overlay.active {
-  background:rgba(255,255,255,0.85); pointer-events:all; opacity:1;
-}
-.contact-wrap {
-  display:flex; flex-direction:column; gap:40px;
-  align-items:center; justify-content:center;
-  padding:28px; border-radius:18px;
-  max-height:90vh; overflow-y:auto;
-}
+.contact-overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:2000; background:transparent; pointer-events:none; opacity:0; transition:opacity .5s ease; }
+.contact-overlay.active { background:rgba(255,255,255,0.85); pointer-events:all; opacity:1; }
+.contact-wrap { display:flex; flex-direction:column; gap:40px; align-items:center; justify-content:center; padding:28px; border-radius:18px; max-height:90vh; overflow-y:auto; }
 .contact-panel { text-align:center; }
 .contact-panel h2 { color:#000; margin-bottom:10px; }
-.contact-buttons {
-  display:flex; gap:10px; justify-content:center; flex-wrap:nowrap;
-}
-.contact-btn {
-  width:70px; height:70px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  background:#000; color:var(--accent);
-  border:3px solid var(--accent);
-  font-size:24px; text-decoration:none;
-  box-shadow:0 12px 40px rgba(0,0,0,0.6);
-  transform:translateX(300px) scale(0.8); opacity:0;
-}
-.contact-btn:hover {
-  background:var(--accent); color:#000;
-  transform:scale(1.05); transition:.15s;
-}
-@keyframes flyIn {
-  0%{ transform:translateX(300px) scale(.7); opacity:0 }
-  50%{ transform:translateX(80px) scale(1.1); opacity:1 }
-  100%{ transform:translateX(0) scale(1); opacity:1 }
-}
-@keyframes flyOut {
-  0%{ transform:translateX(0) scale(1); opacity:1 }
-  50%{ transform:translateX(80px) scale(1.1); opacity:1 }
-  100%{ transform:translateX(300px) scale(.7); opacity:0 }
-}
-
+.contact-buttons { display:flex; gap:10px; justify-content:center; flex-wrap:nowrap; }
+.contact-btn { width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#000; color:var(--accent); border:3px solid var(--accent); font-size:24px; text-decoration:none; box-shadow:0 12px 40px rgba(0,0,0,0.6); transform:translateX(300px) scale(0.8); opacity:0; }
+.contact-btn:hover { background:var(--accent); color:#000; transform:scale(1.05); transition:.15s; }
+@keyframes flyIn { 0%{ transform:translateX(300px) scale(.7); opacity:0 } 50%{ transform:translateX(80px) scale(1.1); opacity:1 } 100%{ transform:translateX(0) scale(1); opacity:1 } }
+@keyframes flyOut { 0%{ transform:translateX(0) scale(1); opacity:1 } 50%{ transform:translateX(80px) scale(1.1); opacity:1 } 100%{ transform:translateX(300px) scale(.7); opacity:0 } }
 /* CONTACT RESPONSIVE */
-@media(max-width:768px) {
-  .contact-btn { width:60px; height:60px; font-size:22px; }
-  .contact-wrap { gap:30px; }
-  .hero-content h1{font-size:2rem;}
-  .hero-content p.lead{font-size:1rem;}
-}
+@media(max-width:768px) { .contact-btn { width:60px; height:60px; font-size:22px; } .contact-wrap { gap:30px; } .hero-content h1{font-size:2rem;} .hero-content p.lead{font-size:1rem;} }
 
 /* FOOTER */
-footer {
-  padding:20px; text-align:center; color:var(--muted);
-}
+footer { padding:20px; text-align:center; color:var(--muted); }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="nav-inner">
-    <div class="brand">
-      <img src="on.png" alt="On Track Fitness logo" />
-    </div>
-    <nav>
-      <a href="#top" id="home-link">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#classes">Classes</a>
-      <a href="trainers.html">Trainers</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="#" id="contact-open">Contact</a>
-    </nav>
-  </div>
+<div class="nav-inner">
+<div class="brand">
+<img src="on.png" alt="On Track Fitness logo" />
+</div>
+<nav>
+<a href="#top" id="home-link">Home</a>
+<a href="#about">About Us</a>
+<a href="#classes">Classes</a>
+<a href="trainers.html">Trainers</a>
+<a href="gallery.html">Gallery</a>
+<a href="#" id="contact-open">Contact</a>
+</nav>
+</div>
 </header>
 
 <div id="top" style="height:0;overflow:hidden"></div>
 
 <section class="hero">
-  <div class="hero-bg-wrapper">
-    <div class="hero-bg-zoom"></div>
-  </div>
-  <div class="hero-content">
-    <h1 data-observe>Train hard. Get strong.</h1>
-    <h1 data-observe>Join Dubai’s Elite Fitness Gym.</h1>
-    <p class="lead" data-observe>Expert trainers, world-class equipment, real results.</p>
-  </div>
+<div class="hero-bg-wrapper">
+<div class="hero-bg-zoom"></div>
+</div>
+<div class="hero-content">
+<h1 data-observe>Train hard. Get strong.</h1>
+<h1 data-observe>Join Dubai’s Elite Fitness Gym.</h1>
+<p class="lead" data-observe>Expert trainers, world-class equipment, real results.</p>
+</div>
 </section>
 
 <section id="about">
-  <h2 data-observe>About Us</h2>
-  <div class="about-box" data-observe>
-    <p>On Track Fitness is Dubai’s leading fitness brand with gyms located across the city. Our facilities feature state-of-the-art equipment, specialized zones for martial arts, strength training, and group workouts. Our certified trainers ensure each member receives personalized attention, motivation, and support to achieve their goals.</p>
-  </div>
+<h2 data-observe>About Us</h2>
+<div class="about-box" data-observe>
+<p>On Track Fitness is Dubai’s leading fitness brand with gyms located across the city. Our facilities feature state-of-the-art equipment, specialized zones for martial arts, strength training, and group workouts. Our certified trainers ensure each member receives personalized attention, motivation, and support to achieve their goals.</p>
+</div>
 </section>
 
 <section id="classes">
-  <h2 data-observe>Our Classes</h2>
-  <p class="intro" data-observe>From striking to grappling — our expert coaches will push you to your limits.</p>
-  <div class="classes-grid" id="classesGrid">
-    <div class="class-card" data-observe><h3>Muay Thai</h3><p>Stand-up striking, clinch work, and conditioning.</p></div>
-    <div class="class-card" data-observe><h3>Wrestling</h3><p>Takedowns, defense, and mat control.</p></div>
-    <div class="class-card" data-observe><h3>MMA</h3><p>Integrated striking and grappling with real sparring.</p></div>
-    <div class="class-card" data-observe><h3>Boxing</h3><p>Speed, footwork, and precision with pad rounds.</p></div>
-    <div class="class-card" data-observe><h3>Weight Loss Training</h3><p>Combat-inspired workouts to burn fat and build endurance.</p></div>
-  </div>
+<h2 data-observe>Our Classes</h2>
+<p class="intro" data-observe>From striking to grappling — our expert coaches will push you to your limits.</p>
+<div class="classes-grid" id="classesGrid">
+<div class="class-card" data-observe><h3>Muay Thai</h3><p>Stand-up striking, clinch work, and conditioning.</p></div>
+<div class="class-card" data-observe><h3>Wrestling</h3><p>Takedowns, defense, and mat control.</p></div>
+<div class="class-card" data-observe><h3>MMA</h3><p>Integrated striking and grappling with real sparring.</p></div>
+<div class="class-card" data-observe><h3>Boxing</h3><p>Speed, footwork, and precision with pad rounds.</p></div>
+<div class="class-card" data-observe><h3>Weight Loss Training</h3><p>Combat-inspired workouts to burn fat and build endurance.</p></div>
+</div>
 </section>
 
 <!-- CONTACT -->
 <div class="contact-overlay" id="contactOverlay">
-  <div class="contact-wrap">
-    <div class="contact-panel">
-      <h2>New On Track Fitness</h2>
-      <div class="contact-buttons">
-        <a class="contact-btn" href="https://wa.me/971582658955" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a class="contact-btn" href="tel:+971582658955"><i class="fas fa-phone"></i></a>
-        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
-      </div>
-    </div>
-    <div class="contact-panel">
-      <h2>On Track Fitness</h2>
-      <div class="contact-buttons">
-        <a class="contact-btn" href="https://wa.me/971542842592" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a class="contact-btn" href="tel:+971542842592"><i class="fas fa-phone"></i></a>
-        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
-      </div>
-    </div>
-    <div class="contact-panel">
-      <h2>Al Barsha Gym</h2>
-      <div class="contact-buttons">
-        <a class="contact-btn" href="https://wa.me/971542876252" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        <a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a class="contact-btn" href="tel:+971542876252"><i class="fas fa-phone"></i></a>
-        <a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
-      </div>
-    </div>
-  </div>
+<div class="contact-wrap">
+<div class="contact-panel">
+<h2>New On Track Fitness</h2>
+<div class="contact-buttons">
+<a class="contact-btn" href="https://wa.me/971582658955" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a class="contact-btn" href="tel:+971582658955"><i class="fas fa-phone"></i></a>
+<a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+</div>
+</div>
+<div class="contact-panel">
+<h2>On Track Fitness</h2>
+<div class="contact-buttons">
+<a class="contact-btn" href="https://wa.me/971542842592" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a class="contact-btn" href="tel:+971542842592"><i class="fas fa-phone"></i></a>
+<a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+</div>
+</div>
+<div class="contact-panel">
+<h2>Al Barsha Gym</h2>
+<div class="contact-buttons">
+<a class="contact-btn" href="https://wa.me/971542876252" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a class="contact-btn" href="https://www.instagram.com/ontrack.fitness/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a class="contact-btn" href="tel:+971542876252"><i class="fas fa-phone"></i></a>
+<a class="contact-btn" href="https://maps.google.com" target="_blank"><i class="fas fa-location-dot"></i></a>
+</div>
+</div>
+</div>
 </div>
 
 <footer>© 2025 On Track Fitness. All rights reserved.</footer>
@@ -316,12 +163,12 @@ footer {
 <script>
 // Smooth scroll
 document.querySelectorAll('nav a[href^="#"]').forEach(link=>{
-  link.addEventListener('click', e=>{
-    e.preventDefault();
-    const target = document.querySelector(link.getAttribute('href'));
-    if(target) target.scrollIntoView({behavior:'smooth'});
-    if(link.id === 'home-link') window.scrollTo({top:0,behavior:'smooth'});
-  });
+link.addEventListener('click', e=>{
+e.preventDefault();
+const target = document.querySelector(link.getAttribute('href'));
+if(target) target.scrollIntoView({behavior:'smooth'});
+if(link.id === 'home-link') window.scrollTo({top:0,behavior:'smooth'});
+});
 });
 
 // Contact overlay
@@ -329,29 +176,28 @@ const contactOpen=document.getElementById('contact-open');
 const overlay=document.getElementById('contactOverlay');
 const buttons=Array.from(overlay.querySelectorAll('.contact-btn'));
 contactOpen.addEventListener('click', e=>{
-  e.preventDefault();
-  overlay.classList.add('active');
-  buttons.forEach((b,i)=>{
-    b.style.animation='none'; b.style.opacity=0;
-    setTimeout(()=>{b.style.animation=`flyIn .75s cubic-bezier(.2,.9,.3,1) ${i*70}ms forwards`},50);
-  });
+e.preventDefault();
+overlay.classList.add('active');
+buttons.forEach((b,i)=>{
+b.style.animation='none';
+b.style.opacity=0;
+setTimeout(()=>{ b.style.animation=`flyIn .75s cubic-bezier(.2,.9,.3,1) ${i*70}ms forwards`; },50);
+});
 });
 overlay.addEventListener('click', e=>{
-  if(e.target===overlay){
-    buttons.forEach((b,i)=>{b.style.animation=`flyOut .5s ease ${i*50}ms forwards`});
-    setTimeout(()=>overlay.classList.remove('active'),500);
-  }
+if(e.target===overlay){
+buttons.forEach((b,i)=>{b.style.animation=`flyOut .5s ease ${i*50}ms forwards`;});
+setTimeout(()=>overlay.classList.remove('active'),500);
+}
 });
 
 // IntersectionObserver
 const io=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('visible')}
-    else{entry.target.classList.remove('visible')}
-  });
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('visible')} else{entry.target.classList.remove('visible')}
+});
 },{threshold:0.1});
 document.querySelectorAll('[data-observe]').forEach(el=>io.observe(el));
 </script>
-
 </body>
 </html>
